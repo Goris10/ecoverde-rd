@@ -290,7 +290,7 @@ Caja $s 590 120 322 300 $VERDE2 0.08 | Out-Null
 $s.Shapes.AddPicture($logo, 0, -1, 719, 146, 64, 64) | Out-Null
 Texto $s '¡Gracias!' 590 226 322 64 48 $SOL -negrita -fuente $F_TITULO -alinear 2 | Out-Null
 Texto $s '¿Preguntas?' 590 292 322 30 22 $BLANCO -alinear 2 | Out-Null
-Texto $s 'github.com/[usuario]/ecoverde-rd' 590 360 322 22 14 'DDEFD9' -alinear 2 | Out-Null
+Texto $s 'github.com/Goris10/ecoverde-rd' 590 360 322 22 14 'DDEFD9' -alinear 2 | Out-Null
 Notas $s 'Cerrar con lo aprendido, agradecer y abrir espacio para preguntas. Reemplazar el enlace de GitHub por el del repositorio del equipo.'
 
 # ---------- Guardar y exportar vistas previas ----------
