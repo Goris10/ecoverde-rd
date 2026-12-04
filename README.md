@@ -68,6 +68,7 @@ core/
   templates/         base.html, partials/, core/, registration/login.html
   static/core/       css/styles.css, js/main.js, img/
 herramientas/generar_imagenes.py   genera las ilustraciones SVG del sitio
+core/static/core/img/fotos/         fotos reales (Wikimedia Commons, licencia libre) · autores en /creditos/
 ```
 
 ## Tecnologías

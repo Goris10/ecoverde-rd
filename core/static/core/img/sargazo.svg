@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe0b2"/><stop offset="1" stop-color="#d6f0fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cielo)"/>
+  <circle cx="1300" cy="180" r="90" fill="#fff3c4"/><rect y="420" width="1600" height="480" fill="#1b8fae"/><path d="M0 560 Q400 500 800 570 T1600 540 V600 H0z" fill="#8d6e3a" opacity=".85"/><path d="M0 680 Q500 600 1000 690 T1600 660 V900 H0z" fill="#f2d7a0"/><path d="M0 700 Q400 650 800 710 T1600 690 V740 H0z" fill="#7a5b2a"/><circle cx="40" cy="570" r="9" fill="#a1887f"/><circle cx="110" cy="570" r="9" fill="#a1887f"/><circle cx="180" cy="570" r="9" fill="#a1887f"/><circle cx="250" cy="570" r="9" fill="#a1887f"/><circle cx="320" cy="570" r="9" fill="#a1887f"/><circle cx="390" cy="570" r="9" fill="#a1887f"/><circle cx="460" cy="570" r="9" fill="#a1887f"/><circle cx="530" cy="570" r="9" fill="#a1887f"/><circle cx="600" cy="570" r="9" fill="#a1887f"/><circle cx="670" cy="570" r="9" fill="#a1887f"/><circle cx="740" cy="570" r="9" fill="#a1887f"/><circle cx="810" cy="570" r="9" fill="#a1887f"/><circle cx="880" cy="570" r="9" fill="#a1887f"/><circle cx="950" cy="570" r="9" fill="#a1887f"/><circle cx="1020" cy="570" r="9" fill="#a1887f"/><circle cx="1090" cy="570" r="9" fill="#a1887f"/><circle cx="1160" cy="570" r="9" fill="#a1887f"/><circle cx="1230" cy="570" r="9" fill="#a1887f"/><circle cx="1300" cy="570" r="9" fill="#a1887f"/><circle cx="1370" cy="570" r="9" fill="#a1887f"/><circle cx="1440" cy="570" r="9" fill="#a1887f"/><circle cx="1510" cy="570" r="9" fill="#a1887f"/><circle cx="1580" cy="570" r="9" fill="#a1887f"/>
+</svg>

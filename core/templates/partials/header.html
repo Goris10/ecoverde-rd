@@ -1,0 +1,48 @@
+{% load static %}
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-eco shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+                <img src="{% static 'core/img/logo.svg' %}" alt="Logo de EcoVerde RD" width="42" height="42">
+                <span>
+                    <span class="brand-name">EcoVerde RD</span>
+                    <small class="brand-slogan d-none d-sm-block">Cuidar hoy, respirar mañana</small>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                {% with url=request.resolver_match.url_name %}
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link {% if url == 'home' %}active{% endif %}" href="{% url 'home' %}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link {% if url == 'nosotros' %}active{% endif %}" href="{% url 'nosotros' %}">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link {% if url == 'articulos' or url == 'articulo_detalle' %}active{% endif %}" href="{% url 'articulos' %}">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link {% if url == 'especies' %}active{% endif %}" href="{% url 'especies' %}">Especies</a></li>
+                    <li class="nav-item"><a class="nav-link {% if url == 'consejos' %}active{% endif %}" href="{% url 'consejos' %}">Consejos</a></li>
+                    <li class="nav-item"><a class="nav-link {% if url == 'contacto' %}active{% endif %}" href="{% url 'contacto' %}">Contacto</a></li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-speedometer2"></i> Administración</a></li>{% endif %}
+                            <li>
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item ms-lg-2"><a class="btn btn-sm btn-leaf mt-1" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right"></i> Iniciar sesión</a></li>
+                    {% endif %}
+                </ul>
+                {% endwith %}
+            </div>
+        </div>
+    </nav>
+</header>

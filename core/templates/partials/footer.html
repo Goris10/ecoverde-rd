@@ -1,0 +1,36 @@
+{% load static %}
+<footer class="footer-eco mt-5 pt-5 pb-3">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <img src="{% static 'core/img/logo.svg' %}" alt="" width="36" height="36">
+                    <span class="brand-name fs-5">EcoVerde RD</span>
+                </div>
+                <p class="small mb-0">Cuidar hoy, respirar mañana. Información y acciones para proteger los bosques, ríos, costas y especies de la República Dominicana.</p>
+            </div>
+            <div class="col-6 col-md-4">
+                <h6 class="text-uppercase fw-bold">Enlaces</h6>
+                <ul class="list-unstyled small footer-links">
+                    <li><a href="{% url 'home' %}">Inicio</a></li>
+                    <li><a href="{% url 'articulos' %}">Noticias y artículos</a></li>
+                    <li><a href="{% url 'especies' %}">Especies</a></li>
+                    <li><a href="{% url 'privacidad' %}">Política de privacidad</a></li>
+                    <li><a href="{% url 'creditos' %}">Créditos de fotos</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <h6 class="text-uppercase fw-bold">Síguenos</h6>
+                <div class="social-icons d-flex gap-2 flex-wrap">
+                    <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-light opacity-25 my-4">
+        <p class="small text-center mb-0">&copy; <span id="anioActual">2026</span> EcoVerde RD · Proyecto final de Django</p>
+    </div>
+</footer>

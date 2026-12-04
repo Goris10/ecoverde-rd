@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Noticias y artículos{% endblock %}
+{% block meta_description %}Noticias, guías y artículos de opinión sobre el medio ambiente en la República Dominicana.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Noticias y artículos</h1>
+        <p class="lead mb-0">Lo que pasa con el ambiente dominicano, explicado de forma sencilla.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{% url 'articulos' %}" class="btn btn-sm {% if not categoria_actual %}btn-eco{% else %}btn-outline-eco{% endif %}">Todos</a>
+        {% for valor, nombre in categorias %}
+        <a href="?categoria={{ valor }}" class="btn btn-sm {% if categoria_actual == valor %}btn-eco{% else %}btn-outline-eco{% endif %}">{{ nombre }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="row g-4">
+        {% for articulo in articulos %}
+        <div class="col-md-6 col-lg-4">
+            {% include 'partials/tarjeta_articulo.html' %}
+        </div>
+        {% empty %}
+        <p class="text-muted">No hay artículos en esta categoría todavía.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

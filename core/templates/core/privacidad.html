@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Política de privacidad{% endblock %}
+{% block meta_description %}Política de privacidad de EcoVerde RD: qué datos recopilamos y cómo los usamos.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Política de privacidad</h1>
+        <p class="lead mb-0">Última actualización: noviembre de 2026</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 texto-legal">
+            <p>En EcoVerde RD respetamos tu privacidad. Esta política explica qué información recopilamos cuando visitas el sitio y cómo la utilizamos.</p>
+
+            <h2 class="h4">1. Información que recopilamos</h2>
+            <ul>
+                <li><strong>Formulario de contacto:</strong> nombre, correo electrónico, asunto y mensaje.</li>
+                <li><strong>Inicio de sesión:</strong> nombre de usuario y contraseña de los administradores (la contraseña se guarda cifrada).</li>
+                <li><strong>Cookies técnicas:</strong> necesarias para la sesión y la protección contra ataques CSRF.</li>
+            </ul>
+
+            <h2 class="h4">2. Uso de la información</h2>
+            <p>Usamos tus datos solo para responder tus mensajes y administrar el sitio. No vendemos ni compartimos tu información con terceros con fines comerciales.</p>
+
+            <h2 class="h4">3. Conservación</h2>
+            <p>Los mensajes de contacto se guardan mientras sean necesarios para darles seguimiento y luego se eliminan.</p>
+
+            <h2 class="h4">4. Tus derechos</h2>
+            <p>Puedes solicitar en cualquier momento acceder, corregir o eliminar tus datos escribiéndonos desde la <a href="{% url 'contacto' %}" class="link-eco">página de contacto</a>.</p>
+
+            <h2 class="h4">5. Enlaces externos</h2>
+            <p>El sitio contiene enlaces a redes sociales. Cada red social tiene su propia política de privacidad, que te recomendamos revisar.</p>
+
+            <h2 class="h4">6. Cambios a esta política</h2>
+            <p>Podemos actualizar esta política. Cualquier cambio se publicará en esta misma página con su nueva fecha.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

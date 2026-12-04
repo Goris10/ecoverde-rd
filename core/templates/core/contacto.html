@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacto{% endblock %}
+{% block meta_description %}Escríbele al equipo de EcoVerde RD y síguenos en nuestras redes sociales.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Contacto</h1>
+        <p class="lead mb-0">¿Tienes una denuncia ambiental, una idea o una pregunta? Escríbenos.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <form method="post" id="formContacto" novalidate>
+                {% csrf_token %}
+                <div class="row g-3">
+                    {% for campo in form %}
+                    <div class="{% if campo.name == 'mensaje' or campo.name == 'asunto' %}col-12{% else %}col-md-6{% endif %}">
+                        <label for="{{ campo.id_for_label }}" class="form-label">{{ campo.label|capfirst }}</label>
+                        {{ campo }}
+                        {% for error in campo.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+                    <div class="col-12 form-check ms-1">
+                        <input class="form-check-input" type="checkbox" id="aceptoPrivacidad">
+                        <label class="form-check-label small" for="aceptoPrivacidad">
+                            He leído la <a href="{% url 'privacidad' %}" class="link-eco">política de privacidad</a>.
+                        </label>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-eco btn-lg"><i class="bi bi-send"></i> Enviar mensaje</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-lg-5">
+            <div class="info-contacto p-4 rounded-4 h-100">
+                <h2 class="h5">Información</h2>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-envelope"></i> contacto@ecoverde.do</li>
+                    <li class="mb-2"><i class="bi bi-geo-alt"></i> Santo Domingo, República Dominicana</li>
+                    <li class="mb-2"><i class="bi bi-clock"></i> Respondemos en 1 a 2 días hábiles</li>
+                </ul>
+                <h2 class="h5 mt-4">Redes sociales</h2>
+                <div class="social-icons social-grandes d-flex gap-2 flex-wrap">
+                    <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

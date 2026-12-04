@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nosotros{% endblock %}
+{% block meta_description %}Conoce al equipo detrás de EcoVerde RD, nuestra misión, visión y valores.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Sobre nosotros</h1>
+        <p class="lead mb-0">Dos estudiantes que creen que el cambio empieza por informarse.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+            <h2 class="section-title">¿Quiénes somos?</h2>
+            <p>EcoVerde RD nació como proyecto final del curso de Django. Elegimos el medio ambiente porque es un tema que afecta a todos: la calidad del agua, el aire que respiramos y las especies que hacen única a nuestra isla.</p>
+            <p>Nuestro objetivo es reunir en un solo lugar información confiable y fácil de leer, y motivar a las personas a tomar acciones concretas.</p>
+        </div>
+        <div class="col-lg-6">
+            <img src="{% static 'core/img/equipo.svg' %}" class="img-fluid rounded-4 shadow-sm" alt="Ilustración del equipo plantando un árbol">
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-md-4">
+            <div class="valor-card h-100">
+                <i class="bi bi-bullseye"></i>
+                <h3 class="h5">Misión</h3>
+                <p class="mb-0">Informar y educar sobre la situación ambiental dominicana con contenido claro y accesible.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="valor-card h-100">
+                <i class="bi bi-eye"></i>
+                <h3 class="h5">Visión</h3>
+                <p class="mb-0">Ser un punto de referencia para jóvenes que quieren aprender y actuar por el planeta.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="valor-card h-100">
+                <i class="bi bi-heart"></i>
+                <h3 class="h5">Valores</h3>
+                <ol class="mb-0 ps-3">
+                    <li>Responsabilidad</li>
+                    <li>Respeto por la naturaleza</li>
+                    <li>Trabajo en equipo</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title mt-5">El equipo</h2>
+    <div class="row g-4">
+        <div class="col-sm-6"><div class="miembro-card"><i class="bi bi-person-circle"></i><h3 class="h6 mb-0">Alejandro De Los Santos</h3><small>Backend · Django · Base de datos</small></div></div>
+        <div class="col-sm-6"><div class="miembro-card"><i class="bi bi-person-circle"></i><h3 class="h6 mb-0">Will Smith</h3><small>Frontend · Bootstrap · JavaScript</small></div></div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Consejos verdes{% endblock %}
+{% block meta_description %}Consejos prácticos para reducir tu huella ambiental en casa, en la escuela y en la playa.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Consejos verdes</h1>
+        <p class="lead mb-0">Pequeñas acciones que, sumadas, hacen una gran diferencia.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="consejo-card h-100">
+                <i class="bi bi-house-heart"></i>
+                <h2 class="h5">En casa</h2>
+                <ul>
+                    <li>Desconecta los aparatos que no estés usando.</li>
+                    <li>Cierra la llave mientras te cepillas los dientes.</li>
+                    <li>Separa plástico, papel, vidrio y orgánicos.</li>
+                    <li>Usa bombillos LED.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="consejo-card h-100">
+                <i class="bi bi-backpack"></i>
+                <h2 class="h5">En la escuela o el trabajo</h2>
+                <ul>
+                    <li>Lleva tu propia botella reutilizable.</li>
+                    <li>Imprime solo lo necesario y por ambas caras.</li>
+                    <li>Comparte el transporte o usa el transporte público.</li>
+                    <li>Apaga luces y aires al salir.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="consejo-card h-100">
+                <i class="bi bi-water"></i>
+                <h2 class="h5">En la playa y el río</h2>
+                <ul>
+                    <li>Llévate toda tu basura de regreso.</li>
+                    <li>No toques ni pises los corales.</li>
+                    <li>Usa protector solar amigable con los arrecifes.</li>
+                    <li>No compres artículos hechos de carey o coral.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-5 mt-3 align-items-start">
+        <div class="col-lg-6">
+            <h2 class="section-title">Las 3R del reciclaje</h2>
+            <ol class="lista-numerada">
+                <li><strong>Reducir:</strong> compra solo lo que necesitas y evita los empaques desechables.</li>
+                <li><strong>Reutilizar:</strong> dale una segunda vida a frascos, cajas y bolsas.</li>
+                <li><strong>Reciclar:</strong> separa los residuos para que puedan transformarse en nuevos productos.</li>
+            </ol>
+        </div>
+        <div class="col-lg-6">
+            <div class="calculadora p-4 rounded-4">
+                <h2 class="h5"><i class="bi bi-calculator"></i> ¿Cuánto plástico ahorras?</h2>
+                <p class="small">Escribe cuántas botellas plásticas compras por semana y descubre cuántas evitarías al año con una botella reutilizable.</p>
+                <div class="input-group">
+                    <input type="number" min="0" max="100" class="form-control" id="botellasSemana" placeholder="Ej.: 5">
+                    <button class="btn btn-eco" id="btnCalcular">Calcular</button>
+                </div>
+                <p id="resultadoCalculo" class="fw-bold mt-3 mb-0"></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

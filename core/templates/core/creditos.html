@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Créditos de fotos{% endblock %}
+{% block meta_description %}Autores y licencias de las fotografías usadas en EcoVerde RD.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Créditos de fotos</h1>
+        <p class="lead mb-0">Todas las fotos vienen de Wikimedia Commons y tienen licencia libre.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Foto</th><th>Título original</th><th>Autor</th><th>Licencia</th></tr>
+            </thead>
+            <tbody>
+                {% for foto in fotos %}
+                <tr>
+                    <td><img src="{% static foto.archivo %}" class="creditos-img" alt="{{ foto.titulo }}"></td>
+                    <td><a href="{{ foto.pagina }}" target="_blank" rel="noopener" class="link-eco">{{ foto.titulo }}</a></td>
+                    <td>{{ foto.autor }}</td>
+                    <td>{{ foto.licencia }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="small text-muted">Las ilustraciones (logo, jutía y página «Nosotros») son propias del proyecto.</p>
+</section>
+{% endblock %}

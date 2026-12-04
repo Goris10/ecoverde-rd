@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+{# ===== Carrusel ===== #}
+<section id="carruselPrincipal" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="{% static 'core/img/fotos/pino.jpg' %}" class="d-block w-100 carousel-img" alt="Bosque de pino criollo en el Pico Duarte">
+            <div class="carousel-caption">
+                <h1 class="display-5">Nuestros bosques, nuestra agua</h1>
+                <p class="lead d-none d-md-block">Los bosques de la Cordillera Central abastecen los ríos que llevan agua a millones de dominicanos.</p>
+                <a href="{% url 'articulos' %}" class="btn btn-leaf btn-lg">Leer noticias</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'core/img/fotos/costa.jpg' %}" class="d-block w-100 carousel-img" alt="Playa de Bahía de las Águilas, Pedernales">
+            <div class="carousel-caption">
+                <h2 class="display-5">Costas limpias, mares vivos</h2>
+                <p class="lead d-none d-md-block">Los arrecifes y manglares protegen la costa y son el hogar de cientos de especies.</p>
+                <a href="{% url 'consejos' %}" class="btn btn-leaf btn-lg">Cómo ayudar</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'core/img/fotos/cotorra.jpg' %}" class="d-block w-100 carousel-img" alt="Cotorras de La Española en una rama">
+            <div class="carousel-caption">
+                <h2 class="display-5">Especies únicas en el mundo</h2>
+                <p class="lead d-none d-md-block">La Española alberga especies que no existen en ningún otro lugar del planeta.</p>
+                <a href="{% url 'especies' %}" class="btn btn-leaf btn-lg">Conocerlas</a>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carruselPrincipal" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carruselPrincipal" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span>
+    </button>
+</section>
+
+{# ===== Presentación ===== #}
+<section class="container py-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <span class="badge rounded-pill text-bg-success mb-2">Medio ambiente · República Dominicana</span>
+            <h2 class="section-title">Informarnos es el primer paso para cuidar</h2>
+            <p>EcoVerde RD reúne noticias, guías y datos sobre la naturaleza dominicana. Queremos que cualquier persona pueda entender los retos ambientales del país y encontrar acciones sencillas para su día a día.</p>
+            <ul class="lista-check">
+                <li>Noticias y artículos sobre el ambiente del país</li>
+                <li>Catálogo de especies con su estado de conservación</li>
+                <li>Consejos prácticos para reducir tu huella</li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button class="btn btn-eco" id="btnConsejo"><i class="bi bi-lightbulb"></i> Consejo del día</button>
+                <button class="btn btn-outline-eco" id="btnCompromiso"><i class="bi bi-hand-thumbs-up"></i> Me comprometo</button>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="row g-3 text-center">
+                <div class="col-6">
+                    <div class="stat-card">
+                        <span class="stat-num" data-contador="{{ total_especies }}">0</span>
+                        <span class="stat-label">especies en el catálogo</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stat-card">
+                        <span class="stat-num" data-contador="{{ total_articulos }}">0</span>
+                        <span class="stat-label">artículos publicados</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stat-card">
+                        <span class="stat-num" data-contador="128">0</span>
+                        <span class="stat-label">áreas protegidas en el país*</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stat-card">
+                        <span class="stat-num" data-contador="25" data-sufijo="%">0</span>
+                        <span class="stat-label">del territorio protegido*</span>
+                    </div>
+                </div>
+            </div>
+            <p class="small text-muted mt-2 mb-0">*Cifras aproximadas del Sistema Nacional de Áreas Protegidas.</p>
+        </div>
+    </div>
+</section>
+
+{# ===== Últimos artículos (desde la base de datos) ===== #}
+<section class="bg-soft py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+            <h2 class="section-title mb-0">Últimas noticias</h2>
+            <a href="{% url 'articulos' %}" class="link-eco">Ver todas <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+            {% for articulo in articulos %}
+            <div class="col-md-6 col-lg-4">
+                {% include 'partials/tarjeta_articulo.html' %}
+            </div>
+            {% empty %}
+            <p class="text-muted">Aún no hay artículos publicados.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# ===== Especies endémicas ===== #}
+<section class="container py-5">
+    <h2 class="section-title">Especies endémicas destacadas</h2>
+    <p class="text-muted">Pasa el mouse sobre cada tarjeta para descubrir su estado de conservación.</p>
+    <div class="row g-4">
+        {% for especie in especies_destacadas %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="flip-card" tabindex="0">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="{{ especie.imagen_url }}" class="img-fluid rounded" alt="{{ especie.nombre }}">
+                        <h3 class="h5 mt-2 mb-0">{{ especie.nombre }}</h3>
+                        <em class="small">{{ especie.nombre_cientifico }}</em>
+                    </div>
+                    <div class="flip-back">
+                        <span class="badge estado-{{ especie.estado }} mb-2">{{ especie.get_estado_display }}</span>
+                        <p class="small mb-0">{{ especie.descripcion|truncatewords:22 }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{% url 'especies' %}" class="btn btn-eco">Ver catálogo completo</a>
+    </div>
+</section>
+{% endblock %}

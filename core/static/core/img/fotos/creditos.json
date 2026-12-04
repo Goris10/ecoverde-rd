@@ -1,0 +1,114 @@
+{
+ "cotorra": {
+  "archivo": "core/img/fotos/cotorra.jpg",
+  "titulo": "Amazona ventralis -two captive-8a.jpg",
+  "autor": "TJ Lin",
+  "licencia": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Amazona_ventralis_-two_captive-8a.jpg"
+ },
+ "cigua": {
+  "archivo": "core/img/fotos/cigua.jpg",
+  "titulo": "Dulus dominicus, Cigua palmera.JPG",
+  "autor": "Jorge checo",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Dulus_dominicus,_Cigua_palmera.JPG"
+ },
+ "solenodonte": {
+  "archivo": "core/img/fotos/solenodonte.jpg",
+  "titulo": "Hispaniola solenodon.jpg",
+  "autor": "frank wouters",
+  "licencia": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Hispaniola_solenodon.jpg"
+ },
+ "iguana": {
+  "archivo": "core/img/fotos/iguana.jpg",
+  "titulo": "Nashornleguan Cyclura cornuta Richard Bartz.jpg",
+  "autor": "Richard Bartz, Munich aka Makro Freak",
+  "licencia": "CC BY-SA 2.5",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Nashornleguan_Cyclura_cornuta_Richard_Bartz.jpg"
+ },
+ "ricordi": {
+  "archivo": "core/img/fotos/ricordi.jpg",
+  "titulo": "Cyclura ricordi close up.jpg",
+  "autor": "Max Bosio",
+  "licencia": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cyclura_ricordi_close_up.jpg"
+ },
+ "manati": {
+  "archivo": "core/img/fotos/manati.jpg",
+  "titulo": "Trichechus manatus manatus antilean mantage animal.jpg",
+  "autor": "Saliva Jorge E, U.S. Fish and Wildlife Service",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Trichechus_manatus_manatus_antilean_mantage_animal.jpg"
+ },
+ "carey": {
+  "archivo": "core/img/fotos/carey.jpg",
+  "titulo": "Tortuga carey (Eretmochelys imbricata), parque nacional Ras Muhammad, Egipto, 2022-03-28, DD 56.jpg",
+  "autor": "Diego Delso",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tortuga_carey_(Eretmochelys_imbricata),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-28,_DD_56.jpg"
+ },
+ "pino": {
+  "archivo": "core/img/fotos/pino.jpg",
+  "titulo": "Pinus occidentalis on Pico Duarte.jpg",
+  "autor": "jvg19",
+  "licencia": "CC BY 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pinus_occidentalis_on_Pico_Duarte.jpg"
+ },
+ "rosa": {
+  "archivo": "core/img/fotos/rosa.jpg",
+  "titulo": "Pereskia quisqueyana, Sesar Rodriguez.jpg",
+  "autor": "Sesar Rodiguez",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pereskia_quisqueyana,_Sesar_Rodriguez.jpg"
+ },
+ "caoba": {
+  "archivo": "core/img/fotos/caoba.jpg",
+  "titulo": "Swietenia mahagoni L..jpg",
+  "autor": "Lalithamba from India",
+  "licencia": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Swietenia_mahagoni_L..jpg"
+ },
+ "mangle": {
+  "archivo": "core/img/fotos/mangle.jpg",
+  "titulo": "Detail of mangrove roots.jpg",
+  "autor": "Jonathan Wilkins",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Detail_of_mangrove_roots.jpg"
+ },
+ "manglar": {
+  "archivo": "core/img/fotos/manglar.jpg",
+  "titulo": "Dominican republic Los Haitises mangroves.jpeg",
+  "autor": "Anton Bielousov",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Dominican_republic_Los_Haitises_mangroves.jpeg"
+ },
+ "reciclaje": {
+  "archivo": "core/img/fotos/reciclaje.jpg",
+  "titulo": "Recycling bins Drammen.jpg",
+  "autor": "Peulle",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Recycling_bins_Drammen.jpg"
+ },
+ "sargazo": {
+  "archivo": "core/img/fotos/sargazo.jpg",
+  "titulo": "Sargassum closeup Barbados.jpg",
+  "autor": "Clump",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sargassum_closeup_Barbados.jpg"
+ },
+ "plastico": {
+  "archivo": "core/img/fotos/plastico.jpg",
+  "titulo": "Plastic Pollution in Santa Luzia, Cape Verde.jpg",
+  "autor": "CaptainDarwin",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Plastic_Pollution_in_Santa_Luzia,_Cape_Verde.jpg"
+ },
+ "costa": {
+  "archivo": "core/img/fotos/costa.jpg",
+  "titulo": "Bahia de las Aguilas beach.jpg",
+  "autor": "jordina_collellcortacans (Flickr)",
+  "licencia": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Bahia_de_las_Aguilas_beach.jpg"
+ }
+}

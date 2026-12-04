@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Especies{% endblock %}
+{% block meta_description %}Catálogo de fauna y flora de la República Dominicana con su estado de conservación.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Catálogo de especies</h1>
+        <p class="lead mb-0">Fauna y flora dominicana cargada desde nuestra base de datos.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-3 align-items-center mb-4">
+        <div class="col-md-6 d-flex flex-wrap gap-2">
+            <a href="{% url 'especies' %}" class="btn btn-sm {% if not tipo_actual %}btn-eco{% else %}btn-outline-eco{% endif %}">Todas</a>
+            <a href="?tipo=fauna" class="btn btn-sm {% if tipo_actual == 'fauna' %}btn-eco{% else %}btn-outline-eco{% endif %}"><i class="bi bi-feather"></i> Fauna</a>
+            <a href="?tipo=flora" class="btn btn-sm {% if tipo_actual == 'flora' %}btn-eco{% else %}btn-outline-eco{% endif %}"><i class="bi bi-tree"></i> Flora</a>
+        </div>
+        <div class="col-md-6">
+            <input type="search" id="buscarEspecie" class="form-control" placeholder="Buscar por nombre o hábitat..." aria-label="Buscar especie">
+        </div>
+    </div>
+
+    <div class="row g-4" id="listaEspecies">
+        {% for especie in especies %}
+        <div class="col-sm-6 col-lg-4 especie-item" data-busqueda="{{ especie.nombre|lower }} {{ especie.nombre_cientifico|lower }} {{ especie.habitat|lower }}">
+            <div class="card card-eco h-100">
+                <img src="{{ especie.imagen_url }}" class="card-img-top" alt="{{ especie.nombre }}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="h5 card-title mb-0">{{ especie.nombre }}</h2>
+                        <span class="badge estado-{{ especie.estado }}">{{ especie.get_estado_display }}</span>
+                    </div>
+                    <em class="small text-muted">{{ especie.nombre_cientifico }}</em>
+                    <ul class="list-unstyled small mt-2 mb-3">
+                        <li><i class="bi bi-geo-alt text-success"></i> {{ especie.habitat }}</li>
+                        <li><i class="bi bi-tag text-success"></i> {{ especie.get_tipo_display }}{% if especie.endemica %} · Endémica{% endif %}</li>
+                    </ul>
+                    <button class="btn btn-sm btn-outline-eco" data-bs-toggle="modal" data-bs-target="#modalEspecie"
+                            data-nombre="{{ especie.nombre }}" data-cientifico="{{ especie.nombre_cientifico }}"
+                            data-descripcion="{{ especie.descripcion }}" data-imagen="{{ especie.imagen_url }}"
+                            data-estado="{{ especie.get_estado_display }}">
+                        Ver ficha
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No hay especies registradas.</p>
+        {% endfor %}
+    </div>
+    <p id="sinResultados" class="text-muted text-center d-none mt-4">No se encontraron especies con ese texto.</p>
+
+    <div class="mt-5">
+        <h2 class="h5">Estados de conservación (UICN)</h2>
+        <ul class="list-inline">
+            {% for codigo, nombre in estados %}
+            <li class="list-inline-item mb-2"><span class="badge estado-{{ codigo }}">{{ codigo }}</span> {{ nombre }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<div class="modal fade" id="modalEspecie" tabindex="-1" aria-labelledby="modalEspecieTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEspecieTitulo"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-5"><img id="modalEspecieImagen" class="img-fluid rounded" alt=""></div>
+                    <div class="col-md-7">
+                        <em id="modalEspecieCientifico" class="text-muted"></em>
+                        <p class="mt-2"><strong>Estado:</strong> <span id="modalEspecieEstado"></span></p>
+                        <p id="modalEspecieDescripcion"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
